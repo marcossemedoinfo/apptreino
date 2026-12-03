@@ -1789,6 +1789,145 @@ export class WorkoutScene3D {
         break;
       }
 
+      case 'bridge_heel_walk': {
+        // Ponte com caminhada dos calcanhares: ombros colados no tapete, quadril elevado firme e calcanhares caminhando alternadamente
+        const beta = 0.34 + 0.015 * breath;
+        const hipsPitch = -Math.PI / 2 - beta;
+
+        const shZ = -0.44;
+        const shY = MAT_TOP_Y + 0.095;
+        const hipsZ = shZ + this.seg.hipsToShY * Math.cos(beta);
+        const hipsY = shY + this.seg.hipsToShY * Math.sin(beta);
+
+        const hjY = hipsY + this.seg.hipsToHipY * Math.cos(hipsPitch) - this.seg.hipsToHipZ * Math.sin(hipsPitch);
+        const hjZ = hipsZ + this.seg.hipsToHipY * Math.sin(hipsPitch) + this.seg.hipsToHipZ * Math.cos(hipsPitch);
+
+        const step = (t * 0.95) % 8;
+        const idx = Math.floor(step);
+        const u = step - idx;
+        const s = u * u * (3 - 2 * u);
+        const arc = Math.sin(u * Math.PI) * 0.045;
+
+        const zNear = 0.32;
+        const zMid = 0.52;
+        const zFar = 0.71;
+        const baseY = MAT_TOP_Y + this.seg.footH - 0.012;
+
+        let zR = zNear;
+        let zL = zNear;
+        let yR = baseY;
+        let yL = baseY;
+        if (idx === 0) { zR = zNear + (zMid - zNear) * s; yR += arc; }
+        else if (idx === 1) { zR = zMid; zL = zNear + (zMid - zNear) * s; yL += arc; }
+        else if (idx === 2) { zL = zMid; zR = zMid + (zFar - zMid) * s; yR += arc; }
+        else if (idx === 3) { zR = zFar; zL = zMid + (zFar - zMid) * s; yL += arc; }
+        else if (idx === 4) { zL = zFar; zR = zFar + (zMid - zFar) * s; yR += arc; }
+        else if (idx === 5) { zR = zMid; zL = zFar + (zMid - zFar) * s; yL += arc; }
+        else if (idx === 6) { zL = zMid; zR = zMid + (zNear - zMid) * s; yR += arc; }
+        else { zR = zNear; zL = zMid + (zNear - zMid) * s; yL += arc; }
+
+        const solveBridgeLeg = (ankZ, ankY) => {
+          const dz = ankZ - hjZ;
+          const dy = ankY - hjY;
+          const maxR = this.seg.thigh + this.seg.shin - 0.008;
+          const dist = Math.max(0.22, Math.min(maxR, Math.hypot(dz, dy)));
+          const cosK = Math.max(-1, Math.min(1, (this.seg.thigh ** 2 + this.seg.shin ** 2 - dist ** 2) / (2 * this.seg.thigh * this.seg.shin)));
+          const kneeBend = Math.PI - Math.acos(cosK);
+          const alphaTarget = Math.atan2(dy, dz);
+          const cosA = Math.max(-1, Math.min(1, (this.seg.thigh ** 2 + dist ** 2 - this.seg.shin ** 2) / (2 * this.seg.thigh * dist)));
+          const a = Math.acos(cosA);
+          const thighWorldFromPlusZ = alphaTarget + a;
+          const uplegRx = beta - thighWorldFromPlusZ;
+          // Pontas dos pés elevadas (-0.42 rad) para caminhar apoiada nos calcanhares
+          const footRx = (Math.PI / 2 + beta) - uplegRx - kneeBend - 0.42;
+          return { uplegRx, kneeBend, footRx };
+        };
+
+        const legL = solveBridgeLeg(zL, yL);
+        const legR = solveBridgeLeg(zR, yR);
+
+        this.charRoot.position.z = hipsZ - this.hipsRestPos.z;
+        this.charRoot.position.y = hipsY - this.hipsRestPos.y;
+        useSnap = false;
+
+        pose.Hips = [hipsPitch, 0, 0];
+        pose.Spine = [0, 0, 0];
+        pose.Spine1 = [0, 0, 0];
+        pose.Spine2 = [0, 0, 0];
+        pose.Neck = [beta * 0.4, 0, 0];
+        pose.Head = [beta * 0.3, 0, 0];
+        pose.LeftUpLeg = [legL.uplegRx, 0, 0.05];
+        pose.RightUpLeg = [legR.uplegRx, 0, -0.05];
+        pose.LeftLeg = [legL.kneeBend, 0, 0];
+        pose.RightLeg = [legR.kneeBend, 0, 0];
+        pose.LeftFoot = [legL.footRx, 0, 0];
+        pose.RightFoot = [legR.footRx, 0, 0];
+        // Compensa a elevação da ponte (+beta) para manter braços e mãos apoiados planos no tapete
+        pose.LeftArm = [beta + 0.04, 0, 0.24];
+        pose.RightArm = [beta + 0.04, 0, -0.24];
+        pose.LeftForeArm = [-0.04, 0, 0];
+        pose.RightForeArm = [-0.04, 0, 0];
+        this.emitPhaseCue(idx < 4 ? 'Caminhe com os calcanhares à frente • Quadril alto' : 'Retorne os calcanhares devagar • Glúteos firmes');
+        break;
+      }
+
+      case 'heel_touches': {
+        // Toque alternado nos calcanhares: deitada no tapete, pés próximos ao quadril, ombros elevados e flexão lateral tocando cada calcanhar por fora
+        const hipsPitch = -Math.PI / 2;
+        const shZ = -0.34;
+        const shY = MAT_TOP_Y + 0.095;
+        const hipsZ = shZ + this.seg.hipsToShY;
+        const hipsY = shY;
+
+        const hjY = hipsY + this.seg.hipsToHipY * Math.cos(hipsPitch) - this.seg.hipsToHipZ * Math.sin(hipsPitch);
+        const hjZ = hipsZ + this.seg.hipsToHipY * Math.sin(hipsPitch) + this.seg.hipsToHipZ * Math.cos(hipsPitch);
+
+        const fixedAnkZ = hjZ + 0.22;
+        const fixedAnkY = MAT_TOP_Y + this.seg.footH;
+        const dz = fixedAnkZ - hjZ;
+        const dy = fixedAnkY - hjY;
+        const dist = Math.hypot(dz, dy);
+        const cosK = Math.max(-1, Math.min(1, (this.seg.thigh ** 2 + this.seg.shin ** 2 - dist ** 2) / (2 * this.seg.thigh * this.seg.shin)));
+        const kneeBend = Math.PI - Math.acos(cosK);
+        const alphaTarget = Math.atan2(dy, dz);
+        const cosA = Math.max(-1, Math.min(1, (this.seg.thigh ** 2 + dist ** 2 - this.seg.shin ** 2) / (2 * this.seg.thigh * dist)));
+        const a = Math.acos(cosA);
+        const thighWorldFromPlusZ = alphaTarget + a;
+        const uplegRx = -thighWorldFromPlusZ;
+        const footRx = Math.PI / 2 - uplegRx - kneeBend;
+
+        const rawS = Math.sin(t * 2.35);
+        const sway = Math.sign(rawS) * Math.pow(Math.abs(rawS), 0.72);
+        this._heelTouchSway = sway;
+
+        this.charRoot.position.z = hipsZ - this.hipsRestPos.z;
+        this.charRoot.position.y = hipsY - this.hipsRestPos.y;
+        useSnap = false;
+
+        pose.Hips = [hipsPitch, 0, 0];
+        // Flexão abdominal alta sustentada + inclinação lateral bem visível para alcançar os calcanhares
+        setSpineCurve(0.54, 0, -0.44 * sway, 0.16);
+        pose.LeftShoulder = [0, 0, 0.14 * Math.max(0, sway)];
+        pose.RightShoulder = [0, 0, -0.14 * Math.max(0, -sway)];
+        pose.LeftUpLeg = [uplegRx, 0, 0.16];
+        pose.RightUpLeg = [uplegRx, 0, -0.16];
+        pose.LeftLeg = [kneeBend, 0, 0];
+        pose.RightLeg = [kneeBend, 0, 0];
+        pose.LeftFoot = [footRx, 0, 0];
+        pose.RightFoot = [footRx, 0, 0];
+        // Braços resolvidos por fora do quadril via solveArmWorldIK
+        pose.LeftHand = [0, 0, 0.12];
+        pose.RightHand = [0, 0, -0.12];
+        this.emitPhaseCue(
+          sway < -0.22
+            ? 'Toque o calcanhar direito • Contraia o abdômen lateral'
+            : sway > 0.22
+              ? 'Toque o calcanhar esquerdo • Contraia o abdômen lateral'
+              : 'Mantenha ombros elevados e lombar firme no tapete'
+        );
+        break;
+      }
+
       case 'rest_day':
       default: {
         pose.LeftArm = [0, 0, 0.12 + 0.025 * breath];
@@ -1875,6 +2014,30 @@ export class WorkoutScene3D {
         const supPole = new THREE.Vector3(sgn * 0.35, 0.15, -0.92);
         this.solveArmWorldIK(supSide, supTarget, supPole, smoothBlend);
       }
+    }
+
+    // IK 3D exato para Toque alternado nos calcanhares: braços passam por fora do quadril e tocam diretamente cada calcanhar
+    if (this.animId === 'heel_touches' && this.markers.heelL && this.markers.heelR) {
+      const sway = this._heelTouchSway || 0;
+      const reachR = Math.max(0, -sway);
+      const reachL = Math.max(0, sway);
+      const pHeelR = new THREE.Vector3();
+      const pHeelL = new THREE.Vector3();
+      this.markers.heelR.getWorldPosition(pHeelR);
+      this.markers.heelL.getWorldPosition(pHeelL);
+
+      const targetR = new THREE.Vector3(
+        pHeelR.x - 0.095 - 0.09 * (1 - reachR),
+        MAT_TOP_Y + 0.085 + 0.04 * (1 - reachR),
+        pHeelR.z - 0.055 - 0.14 * (1 - reachR) - 0.06 * reachL
+      );
+      const targetL = new THREE.Vector3(
+        pHeelL.x + 0.095 + 0.09 * (1 - reachL),
+        MAT_TOP_Y + 0.085 + 0.04 * (1 - reachL),
+        pHeelL.z - 0.055 - 0.14 * (1 - reachL) - 0.06 * reachR
+      );
+      this.solveArmWorldIK('Right', targetR, new THREE.Vector3(-0.96, -0.15, -0.22), smoothBlend);
+      this.solveArmWorldIK('Left', targetL, new THREE.Vector3(0.96, -0.15, -0.22), smoothBlend);
     }
 
     // Posiciona o pilar exatamente encostado na palma da mão durante Alongamento Peitoral

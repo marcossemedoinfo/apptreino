@@ -1,7 +1,7 @@
-import { EXERCISE_CATALOG, PROFILES } from './data.js?v=1.7';
-import { sound } from './audio.js?v=1.7';
-import { TimerManager, formatStopwatch } from './timers.js?v=1.7';
-import { WorkoutScene3D } from './scene3d.js?v=1.7';
+import { EXERCISE_CATALOG, PROFILES } from './data.js?v=1.8';
+import { sound } from './audio.js?v=1.8';
+import { TimerManager, formatStopwatch } from './timers.js?v=1.8';
+import { WorkoutScene3D } from './scene3d.js?v=1.8';
 
 const CATEGORY_LABELS = {
   aquecimento: 'Aquecimento Dinâmico',
@@ -26,6 +26,15 @@ class AppTreino {
     this.autoAdvanceTreadmill = Boolean(this.timers.getMeta('autoAdvanceTreadmill', true));
     this.incline = Number(this.timers.getMeta('incline', 0)) || 0;
     this.manualDaysDone = this.timers.getMeta('manualDaysDone', {});
+
+    // Ao migrar para o Novo Ciclo (Ciclo 2) da Gabi, limpa apenas os dias manuais antigos dela preservando o Marcos
+    if (Number(this.timers.getMeta('gabiCycleVersion', 1)) < 2) {
+      for (const k of Object.keys(this.manualDaysDone)) {
+        if (k.startsWith('gabi:')) delete this.manualDaysDone[k];
+      }
+      this.timers.setMeta('manualDaysDone', this.manualDaysDone);
+      this.timers.setMeta('gabiCycleVersion', 2);
+    }
 
     const todayWeekday = new Date().getDay(); // 0=Dom .. 6=Sab
     const marcosToday = PROFILES.marcos.days?.find(d => d.weekdayIndex === todayWeekday)?.id || 'segunda';

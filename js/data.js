@@ -417,6 +417,38 @@ export const EXERCISE_CATALOG = {
     ],
     tip: 'Não arredonde a lombar; o movimento parte do quadril para trás.'
   },
+  bridge_heel_walk: {
+    id: 'bridge_heel_walk',
+    name: 'Ponte com caminhada dos calcanhares',
+    category: 'exercicio',
+    anim: 'bridge_heel_walk',
+    prop: 'mat',
+    defaultCamera: 'side',
+    muscles: ['hamstrings', 'glutes', 'core'],
+    musclesLabel: 'Posteriores das Coxas, Glúteos e Core',
+    steps: [
+      'Deite-se de costas no tapete com os joelhos dobrados, pontas dos pés elevadas e apenas os calcanhares apoiados.',
+      'Eleve o quadril formando uma ponte firme, mantendo ombros e braços estáveis no tapete.',
+      'Caminhe lentamente dando pequenos passos alternados com os calcanhares para frente e depois retorne passo a passo sem deixar o quadril cair.'
+    ],
+    tip: 'Mantenha glúteos e abdômen contraídos durante toda a caminhada; evite descer o quadril ao estender as pernas.'
+  },
+  heel_touches: {
+    id: 'heel_touches',
+    name: 'Toque alternado nos calcanhares',
+    category: 'exercicio',
+    anim: 'heel_touches',
+    prop: 'mat',
+    defaultCamera: 'threeQuarter',
+    muscles: ['core'],
+    musclesLabel: 'Abdômen (Oblíquos e Controle do Tronco)',
+    steps: [
+      'Deite-se de costas no tapete com os joelhos dobrados e os pés firmes próximos ao quadril.',
+      'Eleve levemente a cabeça e os ombros do tapete contraindo o abdômen e estendendo os braços ao lado do corpo.',
+      'Incline o tronco lateralmente tocando o calcanhar direito com a mão direita e alterne para o calcanhar esquerdo com controle.'
+    ],
+    tip: 'Trabalha o abdômen sem precisar sustentar o peso nos braços; mantenha o pescoço relaxado e a lombar firme no tapete.'
+  },
   side_lying_leg_raise: {
     id: 'side_lying_leg_raise',
     name: 'Elevação lateral de perna',
@@ -772,88 +804,88 @@ export const PROFILES = {
   gabi: {
     id: 'gabi',
     name: 'Gabi',
-    badge: 'Desafio 15 Dias',
-    title: 'Meu Desafio Fitness – 15 Dias',
+    badge: 'Novo Ciclo • 15 Dias',
+    title: 'Meu Desafio Fitness – Novo Ciclo 15 Dias',
     subtitle: 'Treine, se cuide e celebre cada conquista!',
-    tagline: 'Emagrecer, fortalecer as coxas, manter os glúteos firmes e fortalecer o abdômen.',
+    tagline: 'Evoluir resistência na esteira, fortalecer coxas, posteriores, glúteos e abdômen com 3 séries.',
     theme: 'rose',
     ready: true,
     treadmillGuide: [
-      'Aquecimento: 3–5 min (caminhada leve)',
-      'Caminhada moderada (pelo tempo do dia)',
-      'Desaquecimento: 3–5 min'
+      'Aquecimento leve: 5 min (caminhada leve)',
+      'Caminhada moderada: 15–25 min (conforme o dia, sem precisar correr)',
+      'Desaceleração: 5 min (caminhada leve)'
     ],
     warmup: null,
     cooldown: {
       title: 'Alongamentos — Faça após os treinos ou quando sentir necessidade',
       durationLabel: '5 alongamentos',
       items: [
-        { uid: 'g_c_ham', exerciseId: 'seated_hamstring_stretch', prescription: '20–30s cada perna', timerType: 'countdown', seconds: 30, sets: 1, perSide: true },
-        { uid: 'g_c_quad', exerciseId: 'quad_stretch', prescription: '20–30s cada perna', timerType: 'countdown', seconds: 30, sets: 1, perSide: true },
-        { uid: 'g_c_glute', exerciseId: 'seated_glute_hug', prescription: '20–30s cada perna', timerType: 'countdown', seconds: 30, sets: 1, perSide: true },
-        { uid: 'g_c_calf', exerciseId: 'wall_calf_stretch', prescription: '20–30s cada perna', timerType: 'countdown', seconds: 30, sets: 1, perSide: true },
-        { uid: 'g_c_sh', exerciseId: 'shoulder_cross_stretch', prescription: '20–30s cada braço', timerType: 'countdown', seconds: 30, sets: 1, perSide: true }
+        { uid: 'g2_c_ham', exerciseId: 'seated_hamstring_stretch', prescription: '20–30s cada perna', timerType: 'countdown', seconds: 30, sets: 1, perSide: true },
+        { uid: 'g2_c_quad', exerciseId: 'quad_stretch', prescription: '20–30s cada perna', timerType: 'countdown', seconds: 30, sets: 1, perSide: true },
+        { uid: 'g2_c_glute', exerciseId: 'seated_glute_hug', prescription: '20–30s cada perna', timerType: 'countdown', seconds: 30, sets: 1, perSide: true },
+        { uid: 'g2_c_calf', exerciseId: 'wall_calf_stretch', prescription: '20–30s cada perna', timerType: 'countdown', seconds: 30, sets: 1, perSide: true },
+        { uid: 'g2_c_sh', exerciseId: 'shoulder_cross_stretch', prescription: '20–30s cada braço', timerType: 'countdown', seconds: 30, sets: 1, perSide: true }
       ]
     },
     days: (() => {
       const makeTreadmill = (dayNum, totalMin, light = false) => {
-        const warm = 4;
-        const cool = 4;
+        const warm = 5;
+        const cool = 5;
         const main = totalMin - warm - cool;
         const speed = light ? 4.0 : 4.5;
         return {
           durationMin: totalMin,
           stages: [
-            { uid: `g${dayNum}_t1`, minutes: warm, speed: 3.0, kind: 'aquecimento', label: 'Aquecimento (caminhada leve)' },
-            { uid: `g${dayNum}_t2`, minutes: main, speed, kind: light ? 'caminhada_leve' : 'caminhada', label: light ? 'Caminhada leve contínua' : 'Caminhada moderada' },
-            { uid: `g${dayNum}_t3`, minutes: cool, speed: 3.0, kind: 'desaquecimento', label: 'Desaquecimento' }
+            { uid: `g2_${dayNum}_t1`, minutes: warm, speed: 3.0, kind: 'aquecimento', label: 'Aquecimento leve' },
+            { uid: `g2_${dayNum}_t2`, minutes: main, speed, kind: light ? 'caminhada_leve' : 'caminhada', label: light ? 'Caminhada leve contínua' : 'Caminhada moderada' },
+            { uid: `g2_${dayNum}_t3`, minutes: cool, speed: 3.0, kind: 'desaquecimento', label: 'Desaceleração' }
           ]
         };
       };
       const treinoA = (d) => [
-        { uid: `g${d}_a1`, exerciseId: 'squat', prescription: '2 x 12 repetições', timerType: 'stopwatch', sets: 2, reps: 12, perSide: false },
-        { uid: `g${d}_a2`, exerciseId: 'stiff', prescription: '2 x 12 repetições', timerType: 'stopwatch', sets: 2, reps: 12, perSide: false },
-        { uid: `g${d}_a3`, exerciseId: 'side_lying_leg_raise', prescription: '2 x 12 por lado', timerType: 'stopwatch', sets: 2, reps: 12, perSide: true },
-        { uid: `g${d}_a4`, exerciseId: 'calf_raise', prescription: '2 x 15 repetições', timerType: 'stopwatch', sets: 2, reps: 15, perSide: false, customName: 'Elevação de panturrilha' }
+        { uid: `g2_${d}_a1`, exerciseId: 'squat', prescription: '3 x 15 repetições', timerType: 'stopwatch', sets: 3, reps: 15, perSide: false },
+        { uid: `g2_${d}_a2`, exerciseId: 'bridge_heel_walk', prescription: '3 x 8 repetições', timerType: 'stopwatch', sets: 3, reps: 8, perSide: false },
+        { uid: `g2_${d}_a3`, exerciseId: 'side_lying_leg_raise', prescription: '3 x 15 por lado', timerType: 'stopwatch', sets: 3, reps: 15, perSide: true },
+        { uid: `g2_${d}_a4`, exerciseId: 'calf_raise', prescription: '3 x 20 repetições', timerType: 'stopwatch', sets: 3, reps: 20, perSide: false, customName: 'Elevação de panturrilha' }
       ];
       const treinoB = (d) => [
-        { uid: `g${d}_b1`, exerciseId: 'reverse_lunge', prescription: '2 x 8 por perna', timerType: 'stopwatch', sets: 2, reps: 8, perSide: true },
-        { uid: `g${d}_b2`, exerciseId: 'wall_sit', prescription: '2 x 15–20 seg', timerType: 'countdown', seconds: 20, sets: 2, perSide: false },
-        { uid: `g${d}_b3`, exerciseId: 'bird_dog', prescription: '2 x 10 alternados', timerType: 'stopwatch', sets: 2, reps: 10, perSide: false, customName: 'Bird Dog' },
-        { uid: `g${d}_b4`, exerciseId: 'calf_raise', prescription: '2 x 15 repetições', timerType: 'stopwatch', sets: 2, reps: 15, perSide: false, customName: 'Elevação de panturrilha' }
+        { uid: `g2_${d}_b1`, exerciseId: 'reverse_lunge', prescription: '3 x 10 por perna', timerType: 'stopwatch', sets: 3, reps: 10, perSide: true },
+        { uid: `g2_${d}_b2`, exerciseId: 'wall_sit', prescription: '3 x 30 seg', timerType: 'countdown', seconds: 30, sets: 3, perSide: false },
+        { uid: `g2_${d}_b3`, exerciseId: 'bird_dog', prescription: '3 x 12 alternados', timerType: 'stopwatch', sets: 3, reps: 12, perSide: false, customName: 'Bird Dog' },
+        { uid: `g2_${d}_b4`, exerciseId: 'calf_raise', prescription: '3 x 20 repetições', timerType: 'stopwatch', sets: 3, reps: 20, perSide: false, customName: 'Elevação de panturrilha' }
       ];
       const treinoAbdomen = (d) => [
-        { uid: `g${d}_ab1`, exerciseId: 'dead_bug', prescription: '2 x 10 alternados', timerType: 'stopwatch', sets: 2, reps: 10, perSide: false, customName: 'Dead Bug' },
-        { uid: `g${d}_ab2`, exerciseId: 'plank_full', prescription: '2 x 15–20 seg', timerType: 'countdown', seconds: 20, sets: 2, perSide: false },
-        { uid: `g${d}_ab3`, exerciseId: 'bird_dog', prescription: '2 x 10 alternados', timerType: 'stopwatch', sets: 2, reps: 10, perSide: false, customName: 'Bird Dog' }
+        { uid: `g2_${d}_ab1`, exerciseId: 'dead_bug', prescription: '3 x 12 alternados', timerType: 'stopwatch', sets: 3, reps: 12, perSide: false, customName: 'Dead Bug' },
+        { uid: `g2_${d}_ab2`, exerciseId: 'heel_touches', prescription: '3 x 15 por lado', timerType: 'stopwatch', sets: 3, reps: 15, perSide: false },
+        { uid: `g2_${d}_ab3`, exerciseId: 'bird_dog', prescription: '3 x 12 alternados', timerType: 'stopwatch', sets: 3, reps: 12, perSide: false, customName: 'Bird Dog' }
       ];
       const circuitoLeve = [
-        { uid: 'g15_c1', exerciseId: 'squat', prescription: '2 x 12 repetições', timerType: 'stopwatch', sets: 2, reps: 12, perSide: false },
-        { uid: 'g15_c2', exerciseId: 'stiff', prescription: '2 x 12 repetições', timerType: 'stopwatch', sets: 2, reps: 12, perSide: false },
-        { uid: 'g15_c3', exerciseId: 'calf_raise', prescription: '2 x 15 repetições', timerType: 'stopwatch', sets: 2, reps: 15, perSide: false, customName: 'Elevação de panturrilha' },
-        { uid: 'g15_c4', exerciseId: 'bird_dog', prescription: '2 x 10 alternados', timerType: 'stopwatch', sets: 2, reps: 10, perSide: false, customName: 'Bird Dog' },
-        { uid: 'g15_c5', exerciseId: 'plank_full', prescription: '2 x 15–20 seg', timerType: 'countdown', seconds: 20, sets: 2, perSide: false }
+        { uid: 'g2_15_c1', exerciseId: 'squat', prescription: '2 x 15 repetições', timerType: 'stopwatch', sets: 2, reps: 15, perSide: false },
+        { uid: 'g2_15_c2', exerciseId: 'bridge_heel_walk', prescription: '2 x 8 repetições', timerType: 'stopwatch', sets: 2, reps: 8, perSide: false },
+        { uid: 'g2_15_c3', exerciseId: 'calf_raise', prescription: '2 x 20 repetições', timerType: 'stopwatch', sets: 2, reps: 20, perSide: false, customName: 'Elevação de panturrilha' },
+        { uid: 'g2_15_c4', exerciseId: 'bird_dog', prescription: '2 x 12 alternados', timerType: 'stopwatch', sets: 2, reps: 12, perSide: false, customName: 'Bird Dog' },
+        { uid: 'g2_15_c5', exerciseId: 'heel_touches', prescription: '2 x 15 por lado', timerType: 'stopwatch', sets: 2, reps: 15, perSide: false }
       ];
 
       return [
-        { id: 'dia01', shortName: 'Dia 01', name: 'Dia 01', focus: 'Esteira 20m + Pernas A', schedule: 'Treino A – Coxas e Glúteos (2 séries)', isRest: false, treadmill: makeTreadmill(1, 20), exercisesTitle: 'Treino A — Coxas e Fortalecimento dos Glúteos', exercisesDurationMin: 15, exercises: treinoA(1) },
-        { id: 'dia02', shortName: 'Dia 02', name: 'Dia 02', focus: 'Esteira 20m + Abdômen', schedule: 'Treino Abdominal (2 séries)', isRest: false, treadmill: makeTreadmill(2, 20), exercisesTitle: 'Treino Abdominal', exercisesDurationMin: 10, exercises: treinoAbdomen(2) },
-        { id: 'dia03', shortName: 'Dia 03', name: 'Dia 03', focus: 'Esteira 20m leve', schedule: 'Cardio Leve', isRest: false, treadmill: makeTreadmill(3, 20, true), exercisesDurationMin: 0, exercises: [] },
-        { id: 'dia04', shortName: 'Dia 04', name: 'Dia 04', focus: 'Esteira 20m + Pernas B', schedule: 'Treino B – Coxas e Estabilidade (2 séries)', isRest: false, treadmill: makeTreadmill(4, 20), exercisesTitle: 'Treino B — Coxas e Estabilidade', exercisesDurationMin: 15, exercises: treinoB(4) },
-        { id: 'dia05', shortName: 'Dia 05', name: 'Dia 05', focus: 'Esteira 20m + Abdômen', schedule: 'Treino Abdominal (2 séries)', isRest: false, treadmill: makeTreadmill(5, 20), exercisesTitle: 'Treino Abdominal', exercisesDurationMin: 10, exercises: treinoAbdomen(5) },
-        { id: 'dia06', shortName: 'Dia 06', name: 'Dia 06', focus: 'Esteira 25 min', schedule: 'Cardio Moderado', isRest: false, treadmill: makeTreadmill(6, 25), exercisesDurationMin: 0, exercises: [] },
+        { id: 'dia01', shortName: 'Dia 01', name: 'Dia 01', focus: 'Esteira 25m + Pernas A', schedule: 'Treino A – Coxas e Glúteos (3 séries)', isRest: false, treadmill: makeTreadmill(1, 25), exercisesTitle: 'Treino A — Coxas e Fortalecimento dos Glúteos', exercisesDurationMin: 20, exercises: treinoA(1) },
+        { id: 'dia02', shortName: 'Dia 02', name: 'Dia 02', focus: 'Esteira 25m + Abdômen', schedule: 'Treino Abdominal (3 séries)', isRest: false, treadmill: makeTreadmill(2, 25), exercisesTitle: 'Treino Abdominal — Fortalecimento e Estabilidade', exercisesDurationMin: 15, exercises: treinoAbdomen(2) },
+        { id: 'dia03', shortName: 'Dia 03', name: 'Dia 03', focus: 'Esteira 25m leve', schedule: 'Cardio Leve', isRest: false, treadmill: makeTreadmill(3, 25, true), exercisesDurationMin: 0, exercises: [] },
+        { id: 'dia04', shortName: 'Dia 04', name: 'Dia 04', focus: 'Esteira 25m + Pernas B', schedule: 'Treino B – Coxas e Estabilidade (3 séries)', isRest: false, treadmill: makeTreadmill(4, 25), exercisesTitle: 'Treino B — Coxas e Estabilidade', exercisesDurationMin: 20, exercises: treinoB(4) },
+        { id: 'dia05', shortName: 'Dia 05', name: 'Dia 05', focus: 'Esteira 25m + Abdômen', schedule: 'Treino Abdominal (3 séries)', isRest: false, treadmill: makeTreadmill(5, 25), exercisesTitle: 'Treino Abdominal — Fortalecimento e Estabilidade', exercisesDurationMin: 15, exercises: treinoAbdomen(5) },
+        { id: 'dia06', shortName: 'Dia 06', name: 'Dia 06', focus: 'Esteira 30 min', schedule: 'Cardio Moderado', isRest: false, treadmill: makeTreadmill(6, 30), exercisesDurationMin: 0, exercises: [] },
         { id: 'dia07', shortName: 'Dia 07', name: 'Dia 07', focus: 'Descanso', schedule: 'Recuperação Muscular', isRest: true, treadmill: null, exercisesDurationMin: 0, exercises: [] },
-        { id: 'dia08', shortName: 'Dia 08', name: 'Dia 08', focus: 'Esteira 25m + Pernas A', schedule: 'Treino A – Coxas e Glúteos (2 séries)', isRest: false, treadmill: makeTreadmill(8, 25), exercisesTitle: 'Treino A — Coxas e Fortalecimento dos Glúteos', exercisesDurationMin: 15, exercises: treinoA(8) },
-        { id: 'dia09', shortName: 'Dia 09', name: 'Dia 09', focus: 'Esteira 25m + Abdômen', schedule: 'Treino Abdominal (2 séries)', isRest: false, treadmill: makeTreadmill(9, 25), exercisesTitle: 'Treino Abdominal', exercisesDurationMin: 10, exercises: treinoAbdomen(9) },
+        { id: 'dia08', shortName: 'Dia 08', name: 'Dia 08', focus: 'Esteira 30m + Pernas A', schedule: 'Treino A – Coxas e Glúteos (3 séries)', isRest: false, treadmill: makeTreadmill(8, 30), exercisesTitle: 'Treino A — Coxas e Fortalecimento dos Glúteos', exercisesDurationMin: 20, exercises: treinoA(8) },
+        { id: 'dia09', shortName: 'Dia 09', name: 'Dia 09', focus: 'Esteira 30m + Abdômen', schedule: 'Treino Abdominal (3 séries)', isRest: false, treadmill: makeTreadmill(9, 30), exercisesTitle: 'Treino Abdominal — Fortalecimento e Estabilidade', exercisesDurationMin: 15, exercises: treinoAbdomen(9) },
         { id: 'dia10', shortName: 'Dia 10', name: 'Dia 10', focus: 'Esteira 25m leve', schedule: 'Cardio Leve', isRest: false, treadmill: makeTreadmill(10, 25, true), exercisesDurationMin: 0, exercises: [] },
-        { id: 'dia11', shortName: 'Dia 11', name: 'Dia 11', focus: 'Esteira 25m + Pernas B', schedule: 'Treino B – Coxas e Estabilidade (2 séries)', isRest: false, treadmill: makeTreadmill(11, 25), exercisesTitle: 'Treino B — Coxas e Estabilidade', exercisesDurationMin: 15, exercises: treinoB(11) },
-        { id: 'dia12', shortName: 'Dia 12', name: 'Dia 12', focus: 'Esteira 25m + Abdômen', schedule: 'Treino Abdominal (2 séries)', isRest: false, treadmill: makeTreadmill(12, 25), exercisesTitle: 'Treino Abdominal', exercisesDurationMin: 10, exercises: treinoAbdomen(12) },
-        { id: 'dia13', shortName: 'Dia 13', name: 'Dia 13', focus: 'Esteira 30 min', schedule: 'Cardio Resistência', isRest: false, treadmill: makeTreadmill(13, 30), exercisesDurationMin: 0, exercises: [] },
+        { id: 'dia11', shortName: 'Dia 11', name: 'Dia 11', focus: 'Esteira 30m + Pernas B', schedule: 'Treino B – Coxas e Estabilidade (3 séries)', isRest: false, treadmill: makeTreadmill(11, 30), exercisesTitle: 'Treino B — Coxas e Estabilidade', exercisesDurationMin: 20, exercises: treinoB(11) },
+        { id: 'dia12', shortName: 'Dia 12', name: 'Dia 12', focus: 'Esteira 30m + Abdômen', schedule: 'Treino Abdominal (3 séries)', isRest: false, treadmill: makeTreadmill(12, 30), exercisesTitle: 'Treino Abdominal — Fortalecimento e Estabilidade', exercisesDurationMin: 15, exercises: treinoAbdomen(12) },
+        { id: 'dia13', shortName: 'Dia 13', name: 'Dia 13', focus: 'Esteira 35 min', schedule: 'Cardio Resistência', isRest: false, treadmill: makeTreadmill(13, 35), exercisesDurationMin: 0, exercises: [] },
         { id: 'dia14', shortName: 'Dia 14', name: 'Dia 14', focus: 'Descanso', schedule: 'Recuperação Muscular', isRest: true, treadmill: null, exercisesDurationMin: 0, exercises: [] },
-        { id: 'dia15', shortName: 'Dia 15', name: 'Dia 15', focus: 'Esteira 30m + Circuito', schedule: 'Finalização do Desafio 15 Dias', isRest: false, treadmill: makeTreadmill(15, 30), exercisesTitle: 'Circuito Leve', exercisesDurationMin: 15, exercises: circuitoLeve }
+        { id: 'dia15', shortName: 'Dia 15', name: 'Dia 15', focus: 'Esteira 30m + Circuito', schedule: 'Finalização do Novo Ciclo 15 Dias', isRest: false, treadmill: makeTreadmill(15, 30), exercisesTitle: 'Circuito Leve', exercisesDurationMin: 15, exercises: circuitoLeve }
       ];
     })(),
-    objective: 'Emagrecer, fortalecer as coxas, manter os glúteos firmes e fortalecer o abdômen.',
+    objective: 'Evoluir a resistência na esteira sem correr, fortalecer coxas e posteriores, manter glúteos firmes e ganhar estabilidade abdominal.',
     tips: [
       'Beba bastante água',
       'Consuma proteínas nas refeições',
